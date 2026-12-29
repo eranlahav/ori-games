@@ -14,9 +14,11 @@ label.pick{display:flex;gap:14px;align-items:flex-start;min-height:48px;cursor:p
 .soft{color:#c5bad1;font-size:16px}#say{font-weight:700;min-height:1.6em}
 </style></head><body><main>
 <h1>להחזיר מקובץ</h1><p>בוחרים קובץ גיבוי. מה שחסר כאן נוסף, ומה שכבר יש כאן לא נמחק.</p>
-<label class="file">לבחור קובץ<input id="pick" type="file" accept=".json,application/json"></label>
+<label class="file">לבחור קובץ<input id="pick" type="file"></label>
 <p id="say" role="status"></p>
 <section id="plan" hidden><h2>מה ייווסף</h2><ul id="add"></ul>
+<div id="fresh" hidden><label class="pick"><input type="checkbox" id="start"><span>להתחיל מהקובץ. מה ששיחקו כאן בניסיון יימחק, וזה רק במשחקים. הקריאה והכתיבה לא משתנות.</span></label><p class="soft" id="had"></p></div>
+<p class="soft" id="late" hidden>שיחקו כאן אחרי שהקובץ נוצר, אז שום דבר לא יימחק. מה שחסר יתווסף.</p>
 <div id="both" hidden><h2>יש גם כאן וגם בקובץ</h2><p class="soft">בלי סימון נשאר מה שיש כאן. סימון מחליף אותו במה שבקובץ.</p><ul id="clash"></ul></div>
 <p style="margin-top:22px"><button id="go" type="button">להחזיר</button></p></section>
 <p class="soft"><a href="./">חזרה למשחקים</a></p>
