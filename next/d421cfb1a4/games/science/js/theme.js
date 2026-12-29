@@ -1,1 +1,0 @@
-const c=n=>`var(--o-${n})`;const THEME={ground:c("ground"),line:c("line"),place:c("wood"),empty:c("empty"),paper:c("parchment"),paperSide:c("parchment-side"),card:"#FFFDF7",ink:c("ink"),soft:c("ink-soft"),cream:c("on-ground"),creamSoft:c("on-ground-soft"),now:c("now"),done:c("done"),wait:c("wait")};
