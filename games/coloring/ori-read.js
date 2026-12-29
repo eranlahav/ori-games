@@ -273,7 +273,7 @@ svg{flex-shrink:0}
 .islot .q{position:absolute;top:30px;font-size:34px;font-weight:900;color:#E9E2F5;text-shadow:2px 2px 0 #1E1822}
 .islot.got{box-shadow:0 0 16px rgba(242,201,76,.45)}
 .itoast{position:absolute;top:18px;left:50%;transform:translate(-50%,-160%);display:flex;align-items:center;gap:16px;background:#212121;border:4px solid #5A5A5A;border-radius:10px;padding:10px 22px 10px 16px;color:#fff;z-index:30;pointer-events:none;transition:transform .35s ease;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.itoast.on{transform:translate(-50%,0)}
+.itoast:not(.on){visibility:hidden}.itoast.on{transform:translate(-50%,0)}
 .itoast img{width:64px;height:64px;image-rendering:pixelated}
 .itoast small{display:block;font-size:18px;color:#F2C94C;font-weight:800}
 .itoast b{font-family:var(--word);font-size:32px}
