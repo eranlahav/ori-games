@@ -1,0 +1,1 @@
+const THEME={world:{sky:"#4B4260",mute:"#3D3650",by:.6},solids:{a:"#BC6C5C",b:"#6390B4",c:"#C99F55",d:"#8B8298",e:"#978B80"},shape:"#F3E3B8",shapeEdge:"#2A2233",face:"#EFE6D2",painted:"#6390B4",edge:"#2A2233",veil:"#221C30",gem:"#34C6C8"};
