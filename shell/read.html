@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>קריאה</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../ds/ori.css">
+<style>:root{--house:clamp(60px,7.5vh,72px)}html,body{height:100%;margin:0;overflow:hidden;background:#221C30;user-select:none;-webkit-user-select:none}</style></head><body>
+
+<script src="ori-read.js"></script>
+<script>window.OriReader=(()=>{"use strict";const MAX=7,heb=/[א-ת]/;function lines(text){const out=[];let cur=[];for(const t of text.replace(/\u05BE(?=[א-ת])/g,"־ ").split(" ")){if(!heb.test(t)&&!cur.length&&out.length)out.at(-1).push(t);else cur.push(t);if(/[.!?]$/.test(t)&&heb.test(cur.join(""))){out.push(cur);cur=[]}}if(cur.length)out.push(cur);return out.flatMap(p=>{if(p.filter(w=>heb.test(w)).length<=MAX)return[p];const c=p.findIndex((w,i)=>/,$/.test(w)&&i>0&&i<p.length-2),n=c>0?c+1:Math.ceil(p.length/2);return[p.slice(0,n),p.slice(n)]}).map(p=>p.join(" "))}const R=OriReading.element.shadowRoot,css=document.createElement("style"),back=R.getElementById("homeBtn");css.textContent=".top{padding-inline-start:calc(var(--house) + 16px)}";R.append(css);back.setAttribute("aria-label","חזרה למשחק");back.querySelector("svg").innerHTML='<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>';const show=(text,done)=>OriReading.open({lines:lines(text),end:"לַמִּשְׂחָק",onEnd:done,onHome:done});return{show,lines}})();</script></body></html>
