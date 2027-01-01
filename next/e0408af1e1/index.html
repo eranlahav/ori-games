@@ -18,7 +18,7 @@ button.plain{background:#4a3f66}button:focus-visible{outline:4px solid #f2a541;o
 <section><h2>2. שמירה שנכשלה בכתיבה</h2><p>הכתיבה תיפתח כאילו אין מקום בטאבלט. אחרי רגע יופיע הכרטיס. הכפתור הירוק שומר.</p><button id="full">לפתוח את הכתיבה</button></section>
 <section><h2>3. גיבוי ישן</h2><p>ייפתח קובץ ישן, שרובו נמוך ממה שיש כאן. לוחצים על ״להחזיר״, חוזרים לכאן, ורואים ששום מספר לא ירד.</p><button id="old">להחזיר את הקובץ הישן</button>
 <div class="scroll"><table><thead><tr><th>מה</th><th>היה כאן</th><th>בקובץ</th><th>עכשיו</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<section><h2>4. שני חלונות קריאה</h2><p>פותחים את שניהם. קוראים דף בשני, חוזרים לראשון וקוראים בו דף. שני הדפים צריכים להיספר.</p><button id="one">חלון ראשון</button><button id="two">חלון שני</button><p id="read" role="status"></p></section>
+<section><h2>4. שני חלונות קריאה</h2><p>פותחים את שניהם. קוראים דף בחלון השני, חוזרים לחלון הראשון וקוראים גם בו. מספר הכוכבים צריך רק לעלות.</p><button id="one">חלון ראשון</button><button id="two">חלון שני</button><p id="read" role="status"></p></section>
 <section><button class="plain" id="again">להתחיל את הניסיון מחדש</button><button class="plain" id="gone">למחוק את הניסיון מהמכשיר</button><p class="soft">שניהם מוחקים רק את מה שנשמר בניסיון.</p></section>
 </main><script>
 const $ = id => document.getElementById(id), L = localStorage, T = ORI_TRIAL, D = ORI_TRIAL_DATA, J = s => { try { return JSON.parse(s) || {}; } catch { return {}; } }, num = n => Number(n || 0).toLocaleString('he');
@@ -26,7 +26,7 @@ const ROWS = [['כוכבים בקריאה', 'ori.t3.progress', x => x.stars], ['
 if (!L.getItem('mark')) L.setItem('mark', JSON.stringify(T.mark()));
 function show() { const was = J(L.getItem('mark')), m = T.mark(); $('safe').textContent = !was.n && !m.n ? 'במכשיר הזה אין נתונים של אורי.' : was.n === m.n && was.h === m.h ? `יש במכשיר הזה ${num(m.n)} רשומות של אורי, ואף אחת לא השתנתה מאז שהניסיון נפתח.` : 'הרשומות של אורי במכשיר הזה השתנו מאז שהניסיון נפתח, כי שיחקו במשחקים הרגילים.';
   $('rows').replaceChildren(...ROWS.map(([n, k, f]) => { const tr = document.createElement('tr'); for (const v of [n, num(f(J(D.now[k]))), num(f(J(D.old.data[k]))), num(f(J(L.getItem(k))))]) { const c = document.createElement('td'); c.textContent = v; tr.append(c); } return tr; }));
-  const p = J(L.getItem('ori.t3.progress')), q = J(D.now['ori.t3.progress']); $('read').textContent = `דפים שנקראו: ${num(ROWS[1][2](p))}, והיו ${num(ROWS[1][2](q))}.`; }
+  const p = J(L.getItem('ori.t3.progress')), q = J(D.now['ori.t3.progress']); $('read').textContent = `כוכבים עכשיו: ${num(p.stars)}. בהתחלה: ${num(q.stars)}.`; }
 const go = (u, ask) => { ask ? L.setItem('ask', ask) : L.removeItem('ask'); location.href = u; };
 $('home').onclick = () => go('ori-games/index.html'); $('full').onclick = () => go('ori-cave/index.html', 'full'); $('old').onclick = () => go('ori-games/restore.html', 'old');
 for (const b of ['one', 'two']) $(b).onclick = () => { L.removeItem('ask'); window.open('ori-tablet/index.html?stable', '_blank'); };
