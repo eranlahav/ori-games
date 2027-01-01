@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><script src="../../../trial/data.js"></script><script src="../../../trial/apart.js"></script><script src="../../shell/frame.js"></script>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>המעלית של אורי</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#221C30">
+<link rel="icon" href="img/diamond.svg">
+<link rel="stylesheet" href="../../ds/ori.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-screen="home">
+  <header id="top">
+    <button id="home" class="o-btn o-gohome inrow" aria-label="מסך הבית"><i class="o-ic home"></i></button>
+    <button id="grown" class="o-btn tool o-door" aria-label="להורים"><i class="o-ic parents"></i></button>
+    <div id="dots" aria-hidden="true"></div>
+    <span id="tip" hidden>לחיצה ארוכה</span>
+  </header>
+  <main id="ask" aria-live="polite"></main>
+  <div id="world" dir="ltr">
+    <canvas aria-hidden="true"></canvas>
+    <div id="wall"></div>
+    <div id="arrows"></div>
+  </div>
+  <button id="act" class="o-btn main go"></button>
+</div>
+<dialog id="parents" aria-labelledby="ph">
+  <div class="head"><button id="close" class="o-btn tool" aria-label="חזרה למכרה"><i class="o-ic home"></i></button><h2 id="ph">להורים</h2></div>
+  <p>הרמה עולה לבד אחרי כמה הצלחות בניסיון ראשון, ויורדת אחרי כמה טעויות. אפשר לקבוע מאיפה להתחיל, ועד לאן מותר לעלות.</p>
+  <div id="skills"></div>
+  <h3>איפה טעה לאחרונה</h3><ul id="bad"></ul>
+  <label class="sw" id="soundRow"><input type="checkbox" id="sound">צלילים שקטים אחרי חפירה</label>
+  <div class="row"><button id="full" class="o-btn parent">מסך מלא</button><button id="reset" class="o-btn parent record">איפוס המכרה</button></div>
+  <p class="small" id="kept">הכול נשמר רק במכשיר הזה.</p>
+</dialog>
+
+<script>window.ORI_HOME="../index.html";</script>
+<script src="js/vox.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/tasks.js"></script>
+<script src="base/ori-base.js"></script>
+<script src="base/units.js"></script>
+<script src="base/elevator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
