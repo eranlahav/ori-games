@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><script src="../../trial/data.js"></script><script src="../../trial/apart.js"></script><script src="frame.js"></script><meta charset="utf-8"><meta name="robots" content="noindex"><title>השבוע של אורי</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../ds/ori.css"><link rel="stylesheet" href="../base/week.css">
+<style>:root{--w-bg:#221C30;--w-ink:#F4EAD6;--w-soft:#B9AFC8;--w-line:#4A4063;--w-card:#322A45}body{font-family:var(--o-ui)}#week{padding:4px 2px 8px;max-width:none}</style></head><body><main id="week"></main>
+<script src="../base/ori-base.js"></script><script src="../base/units.js"></script><script src="../base/week.js"></script><script src="../base/week-ui.js"></script>
+<script>{const up=window.parent!==window?window.parent:null,box=document.getElementById("week");OriWeekUI.draw(box,OriBase.open(),{save:(n,t)=>up.OriApp.save(n,t),kept:()=>!!up?.OriApp?.kept(),notes:false});const tall=()=>up?.postMessage({ori:"tall",h:box.scrollHeight+8},"*");new ResizeObserver(tall).observe(box);tall()}</script></body></html>

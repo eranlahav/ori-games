@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><script src="trial/data.js"></script><script src="trial/apart.js"></script><meta charset="utf-8"><title>ניסיון לפני העדכון</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#221c30;color:#f4ead6;font:18px/1.6 Alef,Arial,sans-serif;color-scheme:dark}
+main{max-width:820px;margin:auto;padding:36px 18px 60px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}h2{font-size:23px;line-height:1.3;margin:0 0 4px}p{margin:0 0 12px}
+section{padding:22px 0;border-top:1px solid #514569}
+button{font:700 19px/1.2 Alef,Arial,sans-serif;border:0;border-radius:16px;padding:14px 22px;min-height:54px;cursor:pointer;background:#27853d;color:#fff;margin:0 0 8px 8px}
+button.plain{background:#4a3f66}button:focus-visible{outline:4px solid #f2a541;outline-offset:3px}
+.soft{color:#c5bad1;font-size:16px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #514569;font-variant-numeric:tabular-nums}th{font-weight:400;color:#c5bad1}td:last-child{font-weight:700}
+#safe{font-weight:700}
+</style></head><body><main>
+<h1>ניסיון לפני העדכון</h1>
+<p>הכול כאן נשמר בנפרד ממה שאורי שמר. המספרים מומצאים.</p><p id="safe" role="status"></p>
+<section><h2>1. צ׳ארלי החדש</h2><p>במסך הראשי, באיים ובחדר של אורי.</p><button id="home">לפתוח את המשחקים</button></section>
+<section><h2>2. שמירה שנכשלה בכתיבה</h2><p>הכתיבה תיפתח כאילו אין מקום בטאבלט. אחרי רגע יופיע הכרטיס. הכפתור הירוק שומר.</p><button id="full">לפתוח את הכתיבה</button></section>
+<section><h2>3. גיבוי ישן</h2><p>ייפתח קובץ ישן, שרובו נמוך ממה שיש כאן. לוחצים על ״להחזיר״, חוזרים לכאן, ורואים ששום מספר לא ירד.</p><button id="old">להחזיר את הקובץ הישן</button>
+<div class="scroll"><table><thead><tr><th>מה</th><th>היה כאן</th><th>בקובץ</th><th>עכשיו</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>4. שני חלונות קריאה</h2><p>פותחים את שניהם. קוראים דף בשני, חוזרים לראשון וקוראים בו דף. שני הדפים צריכים להיספר.</p><button id="one">חלון ראשון</button><button id="two">חלון שני</button><p id="read" role="status"></p></section>
+<section><button class="plain" id="again">להתחיל את הניסיון מחדש</button><button class="plain" id="gone">למחוק את הניסיון מהמכשיר</button><p class="soft">שניהם מוחקים רק את מה שנשמר בניסיון.</p></section>
+</main><script>
+const $ = id => document.getElementById(id), L = localStorage, T = ORI_TRIAL, D = ORI_TRIAL_DATA, J = s => { try { return JSON.parse(s) || {}; } catch { return {}; } }, num = n => Number(n || 0).toLocaleString('he');
+const ROWS = [['כוכבים בקריאה', 'ori.t3.progress', x => x.stars], ['דפים שנקראו', 'ori.t3.progress', x => Object.values(x.books || {}).reduce((n, b) => n + Object.keys(b.done || {}).length, 0)], ['אמרלדים בכתיבה', 'ori.write.v1', x => x.gems], ['אותיות שלמד לכתוב', 'ori.write.v1', x => Object.values(x.letters || {}).filter(l => l.done).length], ['יהלומים במעלית', 'ori.lift.v1', x => Object.values(x.floors || {}).filter(v => v === 2).length], ['יהלומים במבצר', 'ori.geometry.v1', x => x.gems], ['יהלומים בקיר', 'ori.math.dig.v1', x => x.gems], ['השלב בקיר', 'ori.math.dig.v1', x => x.lv]];
+if (!L.getItem('mark')) L.setItem('mark', JSON.stringify(T.mark()));
+function show() { const was = J(L.getItem('mark')), m = T.mark(); $('safe').textContent = !was.n && !m.n ? 'במכשיר הזה אין נתונים של אורי.' : was.n === m.n && was.h === m.h ? `יש במכשיר הזה ${num(m.n)} רשומות של אורי, ואף אחת לא השתנתה מאז שהניסיון נפתח.` : 'הרשומות של אורי במכשיר הזה השתנו מאז שהניסיון נפתח, כי שיחקו במשחקים הרגילים.';
+  $('rows').replaceChildren(...ROWS.map(([n, k, f]) => { const tr = document.createElement('tr'); for (const v of [n, num(f(J(D.now[k]))), num(f(J(D.old.data[k]))), num(f(J(L.getItem(k))))]) { const c = document.createElement('td'); c.textContent = v; tr.append(c); } return tr; }));
+  const p = J(L.getItem('ori.t3.progress')), q = J(D.now['ori.t3.progress']); $('read').textContent = `דפים שנקראו: ${num(ROWS[1][2](p))}, והיו ${num(ROWS[1][2](q))}.`; }
+const go = (u, ask) => { ask ? L.setItem('ask', ask) : L.removeItem('ask'); location.href = u; };
+$('home').onclick = () => go('ori-games/index.html'); $('full').onclick = () => go('ori-cave/index.html', 'full'); $('old').onclick = () => go('ori-games/restore.html', 'old');
+for (const b of ['one', 'two']) $(b).onclick = () => { L.removeItem('ask'); window.open('ori-tablet/index.html?stable', '_blank'); };
+$('again').onclick = async () => { await T.clear(); location.reload(); }; $('gone').onclick = async () => { await T.clear(); $('safe').textContent = 'הניסיון נמחק מהמכשיר הזה. אפשר לסגור.'; };
+addEventListener('storage', show); addEventListener('pageshow', show); document.addEventListener('visibilitychange', show); show();
+</script></body></html>
